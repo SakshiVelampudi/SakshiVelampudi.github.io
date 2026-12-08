@@ -3,7 +3,9 @@ body, html {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', sans-serif;
-    background-color: #ffffff;
+    background-color: #090909;
+    color: #fff;
+    color-scheme: dark;
 }
 .sidebar {
     position: fixed;
@@ -77,15 +79,22 @@ body, html {
     padding: 60px 30px;
     margin-left: 180px;
 }
+.section a {
+    color: #ff727d;
+}
+.section a:hover,
+.section a:focus-visible {
+    color: #ffadb4;
+}
 .section-content {
     max-width: 900px;
     margin: auto;
 }
 .section:nth-of-type(odd) {
-    background-color: #f1f1f1;
+    background-color: #151515;
 }
 .section h2 {
-    color: #8a1c2e;
+    color: #ff727d;
 }
 .edu-logo {
     width: 100px;
@@ -111,7 +120,7 @@ body, html {
     margin-top: 20px;
 }
 .skill-group h3 {
-    color: #8a1c2e;
+    color: #ff727d;
     margin-bottom: 10px;
 }
 .skill-group ul {
@@ -124,7 +133,7 @@ body, html {
 }
 .skill-group ul li i {
     margin-right: 10px;
-    color: #9d273b;
+    color: #ff727d;
 }
 .cert-grid {
     display: grid;
@@ -133,7 +142,7 @@ body, html {
     margin-top: 20px;
 }
 .cert-card {
-    background: #f5f5f5;
+    background: #1e1e1e;
     padding: 20px;
     text-align: center;
     border-radius: 8px;
@@ -146,13 +155,13 @@ body, html {
 }
 .cert-card h4 {
     font-size: 1rem;
-    color: #8a1c2e;
+    color: #ff727d;
     margin: 10px 0 5px;
 }
 .cert-card p {
     margin: 4px 0;
     font-size: 0.9rem;
-    color: #333;
+    color: #fff;
 }
 .ctf-grid {
     display: flex;
@@ -182,7 +191,7 @@ body, html {
 .ctf-info {
     display: none;
     margin-top: 20px;
-    background: #fff;
+    background: #1e1e1e;
     padding: 20px;
     max-width: 400px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -197,7 +206,7 @@ body, html {
 }
 .ctf-table th,
 .ctf-table td {
-    border: 1px solid #ccc;
+    border: 1px solid #666;
     padding: 8px;
 }
 .contact-section {
@@ -224,11 +233,11 @@ body, html {
     align-items: center;
     gap: 15px;
     font-size: 1.1rem;
-    color: #333;
+    color: #fff;
 }
 .contact-detail i {
     font-size: 1.5rem;
-    color: #a32339;
+    color: #ff727d;
 }
 .contact-right {
     flex: 1;
@@ -241,7 +250,9 @@ body, html {
 .contact-right textarea {
     padding: 14px;
     border: none;
-    background-color: #f9f9f9;
+    background-color: #222;
+    color: #fff;
+    outline: 1px solid #666;
     border-radius: 6px;
     font-size: 1rem;
     width: 100%;
