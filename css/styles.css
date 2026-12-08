@@ -138,9 +138,6 @@ body, html {
     line-height: 1.65;
     scroll-margin-top: 60px;
 }
-.about h2 {
-    color: #ff9aa4;
-}
 .network-graphic {
     display: block;
     width: 100%;
@@ -359,6 +356,53 @@ ul.justified li {
     }
     .heading-enter {
         animation: heading-in 360ms ease-out both;
+    }
+    #education .heading-enter {
+        animation-name: education-rise;
+        animation-duration: 460ms;
+    }
+    #education .heading-enter::after {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 52px;
+        height: 2px;
+        background-color: #ff727d;
+        transform-origin: left;
+        animation: accent-draw 460ms ease-out both;
+    }
+    #education h2 {
+        position: relative;
+    }
+    #experience .heading-enter {
+        animation-name: experience-slide;
+        animation-duration: 420ms;
+    }
+    @keyframes education-rise {
+        from {
+            opacity: 0.65;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @keyframes accent-draw {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+    }
+    @keyframes experience-slide {
+        from {
+            opacity: 0.65;
+            transform: translateX(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
     }
     @keyframes heading-in {
         from {

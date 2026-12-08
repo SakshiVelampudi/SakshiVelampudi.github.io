@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Sakshi Velampudi | Cybersecurity Portfolio</title>
-<link href="css/styles.css?v=opening" rel="stylesheet"/>
+<link href="css/styles.css?v=section-motion" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
 <link href="assets/css/extracted_styles.css" rel="stylesheet"/></head>
 <body>
@@ -14,7 +14,7 @@
 <summary>Menu</summary>
 <nav class="sidebar" aria-label="Portfolio sections">
 <ul>
-<li><a href="#sakshi">Start Here</a></li>
+<li><a href="#sakshi">About Me</a></li>
 <li><a href="#education">Education</a></li>
 <li><a href="#experience">Experience</a></li>
 <li><a href="#skills">Skills</a></li>
@@ -37,13 +37,12 @@
     </p>
     <p class="hero-intro">I explore the unknown, challenge the conventional, and engineer solutions beyond the obvious.</p>
     <div class="hero-actions">
-      <a href="#projects">Explore My Work</a>
+      <a href="https://medium.com/@cyberquestor">Explore My Work</a>
       <a href="#contact">Let's Connect</a>
     </div>
   </div>
   <canvas class="network-graphic" width="880" height="640" aria-hidden="true"></canvas>
   <div class="about" id="summary">
-    <h2>About Me</h2>
     <p><strong>I don't just want to know how things work. I want to know why they work, where they break, and how they can be made better.</strong></p>
     <p>I'm an engineer by profession, a researcher by curiosity, and a problem solver by nature. I'm drawn to challenges that demand more than conventional thinking — problems that require questioning assumptions, exploring the unknown, and connecting ideas across different domains.</p>
     <p>What excites me most about technology is not simply using it, but understanding it deeply enough to challenge its limitations and create something better. Whether I'm breaking a system to uncover its weaknesses, engineering a solution to a complex problem, or automating what others do manually, I approach every challenge with curiosity, precision, and purpose.</p>
@@ -537,11 +536,16 @@
   if ('IntersectionObserver' in window) {
     const headingObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('heading-enter');
-        headingObserver.unobserve(entry.target);
+        const heading = entry.target;
+        const repeat = heading.closest('#education, #experience');
+        if (repeat) {
+          heading.classList.toggle('heading-enter', entry.isIntersecting);
+        } else if (entry.isIntersecting) {
+          heading.classList.add('heading-enter');
+          headingObserver.unobserve(heading);
+        }
       });
-    });
+    }, { rootMargin: '0px 0px -32px 0px' });
     document.querySelectorAll('.section h2').forEach(heading => headingObserver.observe(heading));
   }
 </script>
