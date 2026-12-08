@@ -6,11 +6,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Sakshi Velampudi | Cybersecurity Portfolio</title>
-<link href="css/styles.css?v=red-black" rel="stylesheet"/>
+<link href="css/styles.css?v=sidebar-menu" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
 <link href="assets/css/extracted_styles.css" rel="stylesheet"/></head>
 <body>
-<nav class="sidebar">
+<details class="site-menu">
+<summary>Menu</summary>
+<nav class="sidebar" aria-label="Portfolio sections">
 <ul>
 <li><a href="#sakshi">About Me</a></li>
 <li><a href="#summary">Professional Summary</a></li>
@@ -23,8 +25,8 @@
 <li><a href="#contact">Contact</a></li>
 </ul>
 </nav>
+</details>
 <section class="sakshi" id="sakshi">
-<div class="overlay"></div>
 <div class="sakshi-content">
 <img alt="Profile Photo" class="profile-pic" src="assets/img/profile.jpg"/>
 <h1>Sakshi Velampudi</h1>
@@ -469,6 +471,23 @@
       }
     });
   }
+</script>
+<script>
+  const siteMenu = document.querySelector('.site-menu');
+  const menuToggle = siteMenu.querySelector('summary');
+
+  siteMenu.querySelector('nav').addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      siteMenu.open = false;
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && siteMenu.open) {
+      siteMenu.open = false;
+      menuToggle.focus();
+    }
+  });
 </script>
 </body>
 </html>
