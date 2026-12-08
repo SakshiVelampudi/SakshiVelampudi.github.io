@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Sakshi Velampudi | Cybersecurity Portfolio</title>
-<link href="css/styles.css?v=mobile-intro" rel="stylesheet"/>
+<link href="css/styles.css?v=publications-contact" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
 <link href="assets/css/extracted_styles.css" rel="stylesheet"/></head>
 <body>
@@ -21,19 +21,17 @@
 <li><a href="#certifications">Certifications</a></li>
 <li><a href="#ctf">CTF</a></li>
 <li><a href="#projects">Academic Projects</a></li>
+<li><a href="#publications">Publications</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 </nav>
 </details>
 <section class="sakshi" id="sakshi">
 <div class="sakshi-content">
-<img alt="Profile Photo" class="profile-pic" src="assets/img/profile.jpg"/>
 <h1>Sakshi Velampudi</h1>
 <div class="contact-icons">
-<a href="mailto:sakshi.infosec@gmail.com"><i class="fas fa-envelope"></i></a>
-<a href="tel:+19804289245"><i class="fas fa-phone"></i></a>
-<a href="https://maps.google.com/?q=Charlotte, NC"><i class="fas fa-map-marker-alt"></i></a>
-<a href="https://medium.com/@cyberquestor" target="_blank"><i class="fab fa-medium"></i></a>
+<a class="contact-button" href="#contact">Contact</a>
+<a href="https://medium.com/@cyberquestor" target="_blank" aria-label="Medium"><i class="fab fa-medium" aria-hidden="true"></i></a>
 </div>
 <div class="about" id="summary">
 <p>I'm an OSCP-certified cybersecurity professional focused on penetration testing and red teaming. My background in defensive security helps me think about how attacks are detected and investigated.</p>
@@ -400,23 +398,20 @@
 </section>
 
 
+<section class="section" id="publications">
+  <div class="section-content">
+    <h2>Publications</h2>
+    <article>
+      <h3>Camaleon CMS v2.9.0 Path Traversal Research (CVE-2024-46987)</h3>
+      <p>OffSec Exploit Database, <time datetime="2026-04">April 2026</time></p>
+    </article>
+  </div>
+</section>
+
 <section class="section" id="contact">
-  <div class="section-content contact-section">
+  <div class="section-content">
     <h2>Contact</h2>
-    <div class="contact-grid">
-      <div class="contact-left">
-        <div class="contact-detail">
-          <i class="fas fa-envelope"></i> <span>sakshi.infosec@gmail.com</span>
-        </div>
-        <div class="contact-detail">
-          <i class="fas fa-phone-alt"></i> <span>+1 (980) 428-9245</span>
-        </div>
-        <div class="contact-detail">
-          <i class="fas fa-map-marker-alt"></i> <span>Charlotte, North Carolina</span>
-        </div>
-      </div>
-      <div class="contact-right">
-        <form action="https://formspree.io/f/xanokrzd" method="POST">
+    <form class="contact-form" action="https://formspree.io/f/xanokrzd" method="POST">
   <div class="form-row">
     <input type="text" name="name" placeholder="Name" required />
     <input type="email" name="email" placeholder="Email" required />
@@ -425,9 +420,6 @@
   <textarea name="message" rows="6" placeholder="Your Message..." required></textarea>
   <button type="submit">Send Message</button>
 </form>
-
-      </div>
-    </div>
   </div>
 </section>
 
