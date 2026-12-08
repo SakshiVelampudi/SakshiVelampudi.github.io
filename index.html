@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Sakshi Velampudi | Cybersecurity Portfolio</title>
-<link href="css/styles.css?v=about-me" rel="stylesheet"/>
+<link href="css/styles.css?v=start-here" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
 <link href="assets/css/extracted_styles.css" rel="stylesheet"/></head>
 <body>
@@ -14,7 +14,7 @@
 <summary>Menu</summary>
 <nav class="sidebar" aria-label="Portfolio sections">
 <ul>
-<li><a href="#sakshi">About Me</a></li>
+<li><a href="#sakshi">Start Here</a></li>
 <li><a href="#education">Education</a></li>
 <li><a href="#experience">Experience</a></li>
 <li><a href="#skills">Skills</a></li>
@@ -28,17 +28,18 @@
 </details>
 <section class="sakshi" id="sakshi" aria-labelledby="about-title">
   <div class="sakshi-content">
-    <h1 id="about-title">Sakshi Velampudi</h1>
-    <p class="about-focus">Penetration testing &amp; red teaming <span>·</span> OSCP</p>
+    <h1 id="about-title">What happens when a system’s assumptions break?</h1>
+    <p class="about-focus">Sakshi Velampudi · OSCP · Penetration testing and red teaming</p>
     <div class="about" id="summary">
-      <p>I got into cybersecurity because I wanted to understand why systems behave the way they do. At Cisco, that meant following clues across network traffic and Splunk logs. In offensive security, I bring the same curiosity to questions about where a system’s assumptions break down and what defenders could see when they do.</p>
-      <p>I enjoy turning a finding into something another person can use. As a teaching assistant, I helped students turn testing results into clear reports. My Camaleon CMS research gave me a chance to document a finding for a wider audience. That’s what draws me to red teaming: finding weaknesses and explaining what they mean for the people defending the system.</p>
+      <p>At Cisco, I learned to follow a problem across network traffic and Splunk logs. Today, I bring that same instinct to offensive security. I’m curious about where a system’s assumptions break down, what evidence that leaves behind, and what a defender could see.</p>
+      <p>I like making that evidence useful. As a teaching assistant, I helped students turn test results into clear findings. I brought the same approach to my published Camaleon CMS research. The part I enjoy most is moving from “something looks off” to an explanation someone else can act on.</p>
     </div>
     <div class="about-links">
       <a href="#publications">View my research</a>
       <a href="https://medium.com/@cyberquestor" target="_blank" rel="noopener">Read my write-ups</a>
     </div>
   </div>
+  <canvas class="network-graphic" width="880" height="640" aria-hidden="true"></canvas>
 </section>
 <section class="section" id="education">
   <div class="section-content">
@@ -405,6 +406,8 @@
     <article>
       <h3>Camaleon CMS v2.9.0 Path Traversal Research (CVE-2024-46987)</h3>
       <p>OffSec Exploit Database, <time datetime="2026-04">April 2026</time></p>
+      <p>I developed a Python proof of concept to demonstrate the path traversal vulnerability in Camaleon CMS v2.9.0.</p>
+      <p><a href="https://nvd.nist.gov/vuln/detail/cve-2024-46987">View the public CVE record</a></p>
     </article>
   </div>
 </section>
@@ -467,6 +470,70 @@
       menuToggle.focus();
     }
   });
+</script>
+<script>
+  const network = document.querySelector('.network-graphic').getContext('2d');
+  if (network) {
+    network.scale(2, 2);
+    const nodes = [[28, 195], [66, 78], [111, 154], [142, 35], [165, 244], [211, 112],
+      [222, 198], [268, 56], [287, 263], [308, 148], [376, 90], [380, 222], [414, 158]];
+    const connections = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [2, 5], [2, 6], [3, 5],
+      [3, 7], [4, 6], [4, 8], [5, 6], [5, 7], [5, 9], [6, 8], [6, 9], [7, 9], [7, 10],
+      [8, 11], [9, 10], [9, 11], [9, 12], [10, 12], [11, 12]];
+    const highlighted = [0, 2, 5, 9, 11, 12];
+
+    function tracePath(path) {
+      network.beginPath();
+      network.moveTo(...nodes[path[0]]);
+      path.slice(1).forEach(index => network.lineTo(...nodes[index]));
+      network.stroke();
+    }
+
+    network.strokeStyle = '#555057';
+    connections.forEach(tracePath);
+    network.lineWidth = 3;
+    network.strokeStyle = '#a43750';
+    network.shadowColor = '#d64f6b';
+    network.shadowBlur = 16;
+    tracePath(highlighted);
+    nodes.forEach(([x, y], index) => {
+      const bright = highlighted.includes(index);
+      network.shadowBlur = bright ? 16 : 0;
+      network.fillStyle = bright ? '#ff8c9c' : '#77717b';
+      network.beginPath();
+      network.arc(x, y, bright ? 4 : 2.5, 0, Math.PI * 2);
+      network.fill();
+    });
+  }
+
+  const sectionLinks = [...siteMenu.querySelectorAll('nav a')];
+  const sectionTargets = sectionLinks.map(link => document.querySelector(link.hash));
+  let activeLink;
+
+  function updateActiveSection() {
+    const cutoff = window.innerHeight * 0.35;
+    const index = sectionTargets.findLastIndex(section => section.getBoundingClientRect().top <= cutoff);
+    const current = sectionLinks[Math.max(index, 0)];
+    if (current === activeLink) return;
+    activeLink?.removeAttribute('aria-current');
+    current.setAttribute('aria-current', 'location');
+    activeLink = current;
+  }
+
+  updateActiveSection();
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  window.addEventListener('resize', updateActiveSection);
+
+  if ('IntersectionObserver' in window) {
+    const headingObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('heading-enter');
+        headingObserver.unobserve(entry.target);
+      });
+    });
+    document.querySelectorAll('.section h2').forEach(heading => headingObserver.observe(heading));
+  }
 </script>
 </body>
 </html>
