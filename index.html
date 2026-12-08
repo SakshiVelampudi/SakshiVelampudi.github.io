@@ -11,7 +11,7 @@
   <meta property="og:description" content="Explore the professional portfolio of Sakshi Velampudi, a cybersecurity professional and independent security researcher specializing in offensive security, vulnerability research, network engineering, automation, and software development.">
   <meta property="og:url" content="https://sakshivelampudi.github.io/">
   <link rel="icon" href="assets/img/favicon.ico">
-  <link rel="stylesheet" href="css/styles.css?v=cyber-core">
+  <link rel="stylesheet" href="css/styles.css?v=ecosystem">
 </head>
 <body>
 <a class="skip-link" href="#sakshi">Skip to content</a>
@@ -54,7 +54,8 @@
       <a href="https://medium.com/@cyberquestor" aria-label="Medium profile"><img src="assets/img/medium-mark.svg" width="18" height="18" alt=""></a>
     </div>
   </div>
-  <figure class="cyber-core" aria-hidden="true">
+  <figure class="cyber-core" aria-labelledby="core-caption">
+    <div class="core-stage" aria-hidden="true">
     <svg class="core-fallback" viewBox="0 0 440 360" fill="none">
       <g transform="translate(220 180)" stroke="#923d3d">
         <circle r="103"/>
@@ -71,9 +72,38 @@
       </g>
     </svg>
     <canvas width="440" height="360"></canvas>
-    <span class="core-label core-label-security">Security</span>
-    <span class="core-label core-label-automation">Automation</span>
-    <figcaption>Connected systems</figcaption>
+    </div>
+    <figcaption id="core-caption">Connected Systems</figcaption>
+    <div class="core-cluster core-cluster-security">
+      <h2>Cybersecurity</h2>
+      <ul>
+        <li>Offensive Security</li>
+        <li>Penetration Testing</li>
+        <li>Vulnerability Research</li>
+        <li>Threat Analysis</li>
+        <li>Reverse Engineering</li>
+      </ul>
+    </div>
+    <div class="core-cluster core-cluster-network">
+      <h2>Network Engineering</h2>
+      <ul>
+        <li>Network Security</li>
+        <li>Network Architecture</li>
+        <li>Routing &amp; Switching</li>
+        <li>Secure Infrastructure</li>
+        <li>Traffic Analysis</li>
+      </ul>
+    </div>
+    <div class="core-cluster core-cluster-automation">
+      <h2>Automation &amp; Engineering</h2>
+      <ul>
+        <li>Python Automation</li>
+        <li>API Integration</li>
+        <li>Network Programmability</li>
+        <li>Secure Development</li>
+        <li>Infrastructure Automation</li>
+      </ul>
+    </div>
   </figure>
   <div class="home-focus">
     <h2>My areas of focus</h2>
@@ -499,6 +529,6 @@
     document.querySelectorAll('.section').forEach(section => sectionObserver.observe(section));
   }
 </script>
-<script src="assets/js/cyber-core.js" defer></script>
+<script src="assets/js/cyber-core.js?v=ecosystem" defer></script>
 </body>
 </html>
