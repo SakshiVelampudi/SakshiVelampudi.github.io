@@ -903,3 +903,77 @@ html { scroll-padding-top: var(--sticky-header-height); }
 @media (max-width: 800px) {
     #summary .about-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Tall and compact screens follow the content rather than a viewport minimum. */
+@media (orientation: portrait), (max-width: 1000px) {
+    :root {
+        --page-top: clamp(23px, 3.6vw, 42px);
+    }
+    #portfolio-main > section { min-block-size: 0; }
+    .section { padding-bottom: clamp(30px, 4.5vw, 52px); }
+    .sakshi {
+        row-gap: clamp(12px, 2.4vw, 22px);
+        padding-bottom: clamp(16px, 2.5vw, 28px);
+    }
+    .expertise[data-ready] .expertise-panel { min-height: 0; }
+    #summary .about-layout { gap: clamp(20px, 4vw, 56px); }
+    #summary .about-closing { margin-top: clamp(19px, 3vw, 32px); }
+
+    .hero-intro,
+    .focus-grid p,
+    #summary .about-narrative p:not(.about-lead),
+    .role-card > p,
+    .role-highlights > li,
+    .research-card > p:not(.eyebrow):not(.research-cve),
+    .ctf-result > p:not(.ctf-medal),
+    .competition-grid article:last-child > p,
+    .project-card > p:not(.eyebrow),
+    .project-card > ul > li,
+    .expertise-note,
+    #certifications .section-content > p,
+    #education .content-details li,
+    #contact .section-content > p:not(.profile-links) {
+        text-align: justify;
+        text-align-last: auto;
+        text-justify: inter-word;
+        hyphens: auto;
+        overflow-wrap: break-word;
+    }
+}
+
+/* Keep the full set of globe labels on medium-width portrait screens. */
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 1120px) {
+    .sakshi { grid-template-columns: minmax(0, 1fr); }
+    .sakshi-content { max-width: 760px; }
+    .cyber-core { width: min(100%, 630px); }
+    .core-stage { max-width: 290px; justify-self: center; }
+    .cyber-core canvas, .core-fallback { max-height: 300px; }
+    #summary .about-layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+    .home-focus h2 { margin-bottom: 9px; }
+    .focus-grid { gap: 9px; }
+    .focus-grid li { padding: 12px 14px; }
+    .focus-icon { width: 22px; height: 22px; margin-bottom: 6px; }
+    .cyber-core { column-gap: 8px; }
+    .core-stage { width: min(82%, 290px); }
+    #summary .about-layout { gap: 22px; }
+    #summary .thought-process { --step-gap: 10px; }
+    .research-grid, .competition-grid, .ctf-grid, .cert-grid { gap: 12px; }
+    .ctf-result-header > div { min-width: 0; }
+    .role-header, .research-card-header { gap: 10px; }
+    .role-header .date-range { overflow-wrap: anywhere; }
+    .education-entry { margin-bottom: 16px; }
+    .contact-form .form-row { gap: 10px; }
+    .contact-form button { min-height: 44px; }
+}
+
+@media (max-width: 420px) {
+    .hero-actions { gap: 7px; }
+    .hero-actions a { padding-inline: 11px; }
+    .hero-social { margin-top: 4px; }
+    .section h2 { text-wrap: wrap; }
+    .contact-form { width: 100%; }
+    .contact-form input, .contact-form textarea { min-width: 0; }
+}
