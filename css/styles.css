@@ -9,7 +9,7 @@ body, html {
 }
 .sakshi {
     box-sizing: border-box;
-    min-height: min(680px, 85vh);
+    min-height: calc(100svh - 55px);
     padding: 76px max(20px, calc((100% - 1160px) / 2)) 40px;
     background: #111;
     display: grid;
@@ -487,7 +487,7 @@ a { overflow-wrap: anywhere; }
 .focus-grid {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 12px;
     list-style: none;
     margin: 0;
@@ -504,7 +504,7 @@ a { overflow-wrap: anywhere; }
 .about { font-size: 1.05rem; }
 .about strong { font-size: 1.15em; }
 .about p:first-of-type { margin-top: 0; }
-.experience-entry + .experience-entry, .research-card + .experience-entry { margin-top: 16px; }
+.experience-entry + .experience-entry { margin-top: 16px; }
 .experience-entry h3, .education-entry h3 { margin: 0 0 6px; }
 .experience-entry h3 img { display: block; margin-bottom: 10px; }
 .edu-logo { flex: 0 0 auto; width: 56px; height: 56px; object-fit: contain; }
@@ -515,14 +515,12 @@ a { overflow-wrap: anywhere; }
 .eyebrow { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .competition-grid, .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 14px; margin-top: 16px; }
 .competition-grid .experience-entry, .skills-grid .experience-entry { margin: 0; }
-.skill-group:first-child { grid-column: 1 / -1; border-color: #713131; }
 .tags, .skill-group .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
 .tags li, .skill-group .tags li { background: #252525; border: 1px solid #3a3a3a; border-radius: 5px; padding: 3px 8px; font-size: 0.875rem; max-width: 100%; }
 .muted { color: var(--muted); }
 .trophy-symbol { width: 19px; height: 16px; border: 2px solid currentColor; border-radius: 2px 2px 8px 8px; position: relative; }
 .trophy-symbol::after { content: ""; position: absolute; bottom: -7px; left: 4px; width: 7px; height: 6px; border-bottom: 2px solid; border-left: 2px solid; }
 .cert-card img { object-fit: contain; }
-.cert-card:first-child { border: 1px solid #713131; }
 .site-footer { background: #111; border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; color: var(--muted); }
 .site-footer p { margin: 4px 0; }
 @media (max-width: 1000px) {
@@ -536,7 +534,71 @@ a { overflow-wrap: anywhere; }
 .date-range { color: var(--muted); font-size: 0.9rem; }
 .role-highlights { padding-inline-start: 1.2em; }
 .role-highlights li + li { margin-top: 4px; }
-.focus-grid li:first-child { border-color: #713131; background-color: #251818; }
-.focus-grid li:first-child strong, .about strong, .site-footer a { color: var(--accent); }
+.site-footer a { color: var(--accent); }
 .ctf-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr)); }
 .ctf-table th, .ctf-table td { padding: 6px; }
+
+#summary .about { color: var(--muted); }
+#summary .about p:first-of-type strong,
+#summary .about p:last-of-type strong { color: #f1f1f1; }
+#summary .about p:last-of-type { border-inline-start: 2px solid #713131; padding-inline-start: 16px; }
+
+:where(.focus-grid li, .role-card, .research-card, .skill-group, .cert-card) {
+    transition: border-color 180ms ease, background-color 180ms ease;
+}
+.focus-grid li, .role-card, .research-card, .skill-group, .cert-card {
+    background-color: #1a1a1a;
+    border: 1px solid #713131;
+}
+:is(.focus-grid li, .role-card, .research-card, .skill-group, .cert-card):is(:hover, :focus-within) {
+    background-color: #221b1b;
+    border-color: #a34b4b;
+}
+.focus-icon {
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin-bottom: 10px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.role-header, .research-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.role-header > div, .research-card-header h3 { min-width: 0; }
+.role-header .edu-logo { margin: 0; }
+.role-header p { margin: 3px 0; }
+.role-organization { color: var(--muted); }
+.project-card h4 { margin-bottom: 0; }
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.research-card { display: flex; flex-direction: column; }
+.research-feature { grid-column: 1 / -1; align-items: flex-start; }
+.research-feature .research-source { width: 100%; }
+.research-feature .research-cve { margin-bottom: 0; }
+.research-card .tags { margin-top: 0; }
+.research-card .research-source { margin-top: auto; }
+.research-card-header img { flex: 0 0 auto; }
+.skill-group h3 { display: flex; align-items: baseline; gap: 10px; }
+.skill-icon {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+}
+@media (max-width: 620px) {
+    .research-grid { grid-template-columns: minmax(0, 1fr); }
+    .focus-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.focus-grid li, .role-card, .research-card, .skill-group, .cert-card) { transition: none; }
+}
