@@ -80,34 +80,66 @@ body, html {
     text-wrap: balance;
     line-height: 1.05;
 }
-.about-focus {
-    margin: 16px 0 0;
-    color: #ff727d;
-    font-size: clamp(1rem, 2.5vw, 1.25rem);
+.hero-greeting {
+    margin: 0 0 12px;
+    color: #ff9aa4;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.hero-mantra {
+    margin: 22px 0 0;
+    color: #e4bec6;
+    font-size: clamp(1.15rem, 3vw, 1.6rem);
     font-weight: 600;
+    line-height: 1.45;
+}
+.hero-mantra span {
+    display: block;
+}
+.hero-intro {
+    max-width: 55ch;
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #663544;
+    line-height: 1.6;
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+.hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #93606d;
+    border-radius: 8px;
+    color: #f2e8ea;
+    text-decoration: none;
+}
+.hero-actions a:first-child {
+    border-color: #ff9aa4;
+    color: #ffb7c2;
+}
+.hero-actions a:hover,
+.hero-actions a:focus-visible {
+    background-color: #430d16;
 }
 .about {
-    max-width: 62ch;
-    margin-top: 24px;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 70ch;
+    color: #f2e8ea;
     line-height: 1.65;
     scroll-margin-top: 60px;
 }
-.about-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin-top: 16px;
-}
-.about-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+.about h2 {
     color: #ff9aa4;
-    text-underline-offset: 0.25em;
-}
-.about-links a:hover,
-.about-links a:focus-visible {
-    color: #f2e8ea;
 }
 .network-graphic {
     display: block;
