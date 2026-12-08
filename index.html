@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Sakshi Velampudi | Cybersecurity Portfolio</title>
-<link href="css/styles.css?v=ctf-result" rel="stylesheet"/>
+<link href="css/styles.css?v=research-ctf-cards" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
 <link href="assets/css/extracted_styles.css" rel="stylesheet"/></head>
 <body>
@@ -21,7 +21,7 @@
 <li><a href="#certifications">Certifications</a></li>
 <li><a href="#ctf">CTF</a></li>
 <li><a href="#projects">Academic Projects</a></li>
-<li><a href="#publications">Publications</a></li>
+<li><a href="#publications">Security Research &amp; Publications</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 </nav>
@@ -292,14 +292,28 @@
 </section>
 <section class="section" id="ctf">
 <div class="section-content">
-<h2>Capture The Flag (CTF) Participation</h2>
-<article class="ctf-result">
-  <h3>BSides Charlotte 2026 CTF</h3>
-  <p><strong>3rd place out of 20 teams</strong> · Loopback127001</p>
+<h2>CTF Achievements &amp; Competitive Hacking</h2>
+<article class="ctf-result" aria-labelledby="bsides-title">
+  <header class="ctf-result-header">
+    <span class="ctf-trophy" aria-hidden="true"><i class="fas fa-trophy"></i></span>
+    <div>
+      <p class="ctf-kicker">Competitive achievement</p>
+      <h3 id="bsides-title">BSides Charlotte 2026 CTF</h3>
+      <p>Team Loopback127001</p>
+    </div>
+  </header>
+  <dl class="ctf-stats">
+    <div><dt>Overall placement</dt><dd>3rd</dd></div>
+    <div><dt>Competing teams</dt><dd>20</dd></div>
+    <div><dt>Top team ranking</dt><dd>15%</dd></div>
+  </dl>
+  <p>Our team earned a podium finish by solving cybersecurity challenges and working together under time pressure.</p>
+  <p class="ctf-medal"><i class="fas fa-medal" aria-hidden="true"></i> Third Place · Podium Finish</p>
 </article>
+<h3 class="ctf-practice-title">Hands-on Security Practice</h3>
 <div class="ctf-grid">
-<div class="ctf-entry">
-<img class="ctf-icon" onclick="toggleCTF('htb')" src="assets/img/ctf_htb_logo.png"/>
+<details class="ctf-entry" name="ctf-platforms">
+<summary><img class="ctf-logo" src="assets/img/ctf_htb_logo.png" alt=""/><span>Hack The Box</span></summary>
 <div class="ctf-info" id="htb-info">
 <h3>Hack The Box (HTB)</h3>
 <p><strong>Profile:</strong> <a href="https://app.hackthebox.com/public/users/2135920" target="_blank" rel="noopener">View HTB Profile</a></p>
@@ -313,9 +327,9 @@
 </ul>
 <p>📄 <strong>Writeups:</strong> <a href="https://medium.com/@cyberquestor/list/hacktheboxwalkthrough-290c44414be9" target="_blank">Medium</a></p>
 </div>
-</div>
-<div class="ctf-entry">
-<img class="ctf-icon" onclick="toggleCTF('thm')" src="assets/img/ctf_thm_logo.png"/>
+</details>
+<details class="ctf-entry" name="ctf-platforms">
+<summary><img class="ctf-logo" src="assets/img/ctf_thm_logo.png" alt=""/><span>TryHackMe</span></summary>
 <div class="ctf-info" id="thm-info">
 <h3>TryHackMe (THM)</h3>
 <p><strong>Profile:</strong> <a href="https://tryhackme.com/p/CyberQuestor" target="_blank">View TryHackMe Profile</a></p>
@@ -328,9 +342,9 @@
 </ul>
 <p>📄 <strong>Writeups:</strong> <a href="https://medium.com/@cyberquestor/list/tryhackmewalkthrough-618a05bd53fc" target="_blank">Medium</a></p>
 </div>
-</div>
-<div class="ctf-entry">
-<img class="ctf-icon" onclick="toggleCTF('meta')" src="assets/img/ctf_meta_logo.png"/>
+</details>
+<details class="ctf-entry" name="ctf-platforms">
+<summary><img class="ctf-logo" src="assets/img/ctf_meta_logo.png" alt=""/><span>MetaCTF</span></summary>
 <div class="ctf-info" id="meta-info">
 <h3>MetaCTF</h3>
 <p><strong>Alias:</strong> anonymous12</p>
@@ -347,7 +361,7 @@
 </table>
 <p>📄 <strong>Writeups:</strong> <a href="https://medium.com/@cyberquestor/list/metactfwalkthrough-e544acd41ee4" target="_blank">Medium</a></p>
 </div>
-</div>
+</details>
 </div>
 </div>
 </section>
@@ -416,12 +430,18 @@
 
 <section class="section" id="publications">
   <div class="section-content">
-    <h2>Publications</h2>
-    <article>
-      <h3>Camaleon CMS v2.9.0 Path Traversal Research (CVE-2024-46987)</h3>
-      <p>Sakshi Velampudi · Published in OffSec Exploit Database · <time datetime="2026-04">April 2026</time></p>
-      <p>I developed a Python proof of concept to demonstrate the path traversal vulnerability in Camaleon CMS v2.9.0.</p>
-      <p><a href="https://nvd.nist.gov/vuln/detail/cve-2024-46987">Vulnerability reference (NVD)</a></p>
+    <h2>Security Research &amp; Publications</h2>
+    <article class="research-card" aria-labelledby="camaleon-title">
+      <h3 id="camaleon-title">Camaleon CMS v2.9.0 – Authenticated Path Traversal</h3>
+      <p class="research-cve">CVE-2024-46987</p>
+      <p>I analyzed the authenticated path traversal vulnerability in Camaleon CMS and published a Python proof of concept documenting my findings.</p>
+      <footer class="research-source">
+        <div>
+          <strong>Exploit Database (Exploit-DB)</strong>
+          <span>Sakshi Velampudi · <time datetime="2026-04">April 2026</time></span>
+        </div>
+        <a href="https://nvd.nist.gov/vuln/detail/cve-2024-46987" target="_blank" rel="noopener noreferrer">View CVE record <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </footer>
     </article>
   </div>
 </section>
@@ -456,18 +476,6 @@
   }
 </script>
 
-<script>
-  function toggleCTF(id) {
-    const allInfo = document.querySelectorAll('.ctf-info');
-    allInfo.forEach(info => {
-      if (info.id === `${id}-info`) {
-        info.style.display = (info.style.display === 'block') ? 'none' : 'block';
-      } else {
-        info.style.display = 'none';
-      }
-    });
-  }
-</script>
 <script>
   const siteMenu = document.querySelector('.site-menu');
   const menuToggle = siteMenu.querySelector('summary');

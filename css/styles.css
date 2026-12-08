@@ -240,59 +240,118 @@ body, html {
     font-size: 0.9rem;
     color: #fff;
 }
-.ctf-result {
-    margin-bottom: 32px;
-    padding: 16px 20px;
-    border-left: 3px solid #ff9aa4;
-    border-radius: 6px;
+.ctf-result,
+.ctf-entry {
+    border: 1px solid #3a3033;
+    border-radius: 12px;
     background: #1e1e1e;
 }
-.ctf-result h3 {
-    margin: 0 0 8px;
+.ctf-result {
+    padding: clamp(16px, 4vw, 28px);
+    line-height: 1.55;
 }
-.ctf-result p {
+.ctf-result-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.ctf-result-header h3,
+.ctf-result-header p {
     margin: 0;
 }
-.ctf-grid {
+.ctf-trophy {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #392b20;
+    color: #edb778;
+    font-size: 1.3rem;
+}
+.ctf-kicker {
+    color: #ff9aa4;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+.ctf-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid #4b3e42;
+}
+.ctf-stats > div {
     display: flex;
-    justify-content: center;
-    gap: 60px;
-    flex-wrap: wrap;
-    text-align: center;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+}
+.ctf-stats dt {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+.ctf-stats dd {
+    margin: 0;
+    font-size: clamp(1.25rem, 4vw, 1.65rem);
+    font-weight: 700;
+}
+.ctf-stats > div:first-child dd,
+.ctf-medal {
+    color: #ff9aa4;
+}
+.ctf-medal {
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid #4b3e42;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.ctf-medal i {
+    margin-right: 5px;
+}
+.ctf-practice-title {
+    margin: 22px 0 12px;
+}
+.ctf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+    gap: 14px;
+    align-items: start;
 }
 .ctf-entry {
     min-width: 0;
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }
-.ctf-icon {
-    width: 130px;
-    height: 130px;
-    object-fit: contain;
+.ctf-entry summary {
+    padding: 12px;
+    text-align: center;
     cursor: pointer;
-    border: 2px solid transparent;
-    border-radius: 10px;
-    transition: transform 0.3s ease, border-color 0.3s ease;
 }
-.ctf-icon:hover {
-    transform: scale(1.1);
-    border-color: #555;
+.ctf-entry summary::marker {
+    color: #ff9aa4;
+}
+.ctf-entry summary:focus-visible {
+    outline: 2px solid #ff9aa4;
+    outline-offset: -3px;
+    border-radius: 12px;
+}
+.ctf-logo {
+    display: block;
+    width: 100%;
+    height: 110px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: #121217;
+    object-fit: contain;
 }
 .ctf-info {
-    display: none;
-    margin-top: 20px;
-    background: #1e1e1e;
-    padding: 20px;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 400px;
+    padding: 0 14px 14px;
+    line-height: 1.5;
     overflow-wrap: anywhere;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    border-radius: 8px;
-    font-size: 0.95rem;
-    text-align: left;
+}
+.ctf-info ul {
+    padding-left: 18px;
 }
 .ctf-table {
     width: 100%;
@@ -303,6 +362,59 @@ body, html {
 .ctf-table td {
     border: 1px solid #666;
     padding: 8px;
+}
+.research-card {
+    padding: clamp(16px, 4vw, 28px);
+    border: 1px solid #51343a;
+    border-radius: 12px;
+    background-color: #1e1e1e;
+    color: #f2e8ea;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.research-card h3 {
+    margin: 0;
+    font-size: clamp(1.1rem, 3vw, 1.35rem);
+    line-height: 1.35;
+}
+.research-cve {
+    display: inline-block;
+    margin: 12px 0 0;
+    padding: 2px 10px;
+    border-radius: 1rem;
+    background-color: #3b2028;
+    color: #ffb7c2;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.research-source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #51343a;
+}
+.research-source > div > span {
+    display: block;
+    font-size: 0.9rem;
+}
+.research-source a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    text-underline-offset: 0.2em;
+}
+.research-source .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 .contact-form {
     display: flex;
