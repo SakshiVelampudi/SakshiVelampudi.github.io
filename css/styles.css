@@ -11,7 +11,7 @@ body, html {
     top: 0;
     width: 180px;
     height: 100%;
-    background-color: #0d1b2a;
+    background-color: #430d16;
     padding-top: 50px;
     z-index: 3;
 }
@@ -26,7 +26,7 @@ body, html {
     padding: 15px;
 }
 .sidebar ul li a:hover {
-    background-color: #1b263b;
+    background-color: #68202c;
 }
 .sakshi {
     margin-left: 180px;
@@ -46,7 +46,7 @@ body, html {
     left: 0;
     height: 100%;
     width: 100%;
-    background: rgba(0, 60, 80, 0.6);
+    background: rgba(67, 13, 22, 0.78);
     backdrop-filter: blur(4px);
     z-index: 1;
 }
@@ -67,11 +67,11 @@ body, html {
 .contact-icons a {
     margin: 0 10px;
     font-size: 1.4rem;
-    color: #a5f3fc;
+    color: #ffd9df;
     text-decoration: none;
 }
 .contact-icons a:hover {
-    color: #00e5ff;
+    color: #ffb7c2;
 }
 .section {
     padding: 60px 30px;
@@ -81,9 +81,11 @@ body, html {
     max-width: 900px;
     margin: auto;
 }
-#education {
+.section:nth-of-type(odd) {
     background-color: #f1f1f1;
-    color: #212529;
+}
+.section h2 {
+    color: #8a1c2e;
 }
 .edu-logo {
     width: 100px;
@@ -109,7 +111,7 @@ body, html {
     margin-top: 20px;
 }
 .skill-group h3 {
-    color: #005f73;
+    color: #8a1c2e;
     margin-bottom: 10px;
 }
 .skill-group ul {
@@ -122,7 +124,7 @@ body, html {
 }
 .skill-group ul li i {
     margin-right: 10px;
-    color: #0288d1;
+    color: #9d273b;
 }
 .cert-grid {
     display: grid;
@@ -144,7 +146,7 @@ body, html {
 }
 .cert-card h4 {
     font-size: 1rem;
-    color: #005f73;
+    color: #8a1c2e;
     margin: 10px 0 5px;
 }
 .cert-card p {
@@ -226,7 +228,7 @@ body, html {
 }
 .contact-detail i {
     font-size: 1.5rem;
-    color: #0077b6;
+    color: #a32339;
 }
 .contact-right {
     flex: 1;
@@ -252,7 +254,7 @@ body, html {
     flex-wrap: wrap;
 }
 .contact-right button {
-    background-color: #0077b6;
+    background-color: #a32339;
     color: white;
     padding: 12px;
     font-size: 1rem;
@@ -263,7 +265,7 @@ body, html {
     width: fit-content;
 }
 .contact-right button:hover {
-    background-color: #005f8a;
+    background-color: #761628;
 }
 
 ul.justified li {
