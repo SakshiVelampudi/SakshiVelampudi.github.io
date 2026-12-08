@@ -354,64 +354,24 @@ ul.justified li {
     html {
         scroll-behavior: smooth;
     }
-    .heading-enter {
-        animation: heading-in 360ms ease-out both;
+    .section-enter > .section-content {
+        animation: section-in 520ms ease-out;
     }
-    #education .heading-enter {
-        animation-name: education-rise;
-        animation-duration: 460ms;
+    #education {
+        --section-start-y: 18px;
     }
-    #education .heading-enter::after {
-        content: "";
-        display: block;
-        position: absolute;
-        bottom: -8px;
-        left: 0;
-        width: 52px;
-        height: 2px;
-        background-color: #ff727d;
-        transform-origin: left;
-        animation: accent-draw 460ms ease-out both;
+    #experience {
+        --section-start-x: -14px;
+        --section-start-y: 0px;
     }
-    #education h2 {
-        position: relative;
-    }
-    #experience .heading-enter {
-        animation-name: experience-slide;
-        animation-duration: 420ms;
-    }
-    @keyframes education-rise {
+    @keyframes section-in {
         from {
-            opacity: 0.65;
-            transform: translateY(10px);
+            opacity: 0.48;
+            transform: translate(var(--section-start-x, 0px), var(--section-start-y, 12px));
         }
         to {
             opacity: 1;
-            transform: translateY(0);
-        }
-    }
-    @keyframes accent-draw {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
-    }
-    @keyframes experience-slide {
-        from {
-            opacity: 0.65;
-            transform: translateX(-10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateX(0);
-        }
-    }
-    @keyframes heading-in {
-        from {
-            opacity: 0.6;
-            transform: translateY(6px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
+            transform: translate(0, 0);
         }
     }
 }

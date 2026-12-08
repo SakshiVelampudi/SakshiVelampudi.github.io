@@ -6,7 +6,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Sakshi Velampudi | Cybersecurity Portfolio</title>
-<link href="css/styles.css?v=section-motion" rel="stylesheet"/>
+<link href="css/styles.css?v=section-reveal" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
 <link href="assets/css/extracted_styles.css" rel="stylesheet"/></head>
 <body>
@@ -534,19 +534,12 @@
   window.addEventListener('resize', updateActiveSection);
 
   if ('IntersectionObserver' in window) {
-    const headingObserver = new IntersectionObserver(entries => {
+    const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        const heading = entry.target;
-        const repeat = heading.closest('#education, #experience');
-        if (repeat) {
-          heading.classList.toggle('heading-enter', entry.isIntersecting);
-        } else if (entry.isIntersecting) {
-          heading.classList.add('heading-enter');
-          headingObserver.unobserve(heading);
-        }
+        entry.target.classList.toggle('section-enter', entry.isIntersecting);
       });
-    }, { rootMargin: '0px 0px -32px 0px' });
-    document.querySelectorAll('.section h2').forEach(heading => headingObserver.observe(heading));
+    }, { rootMargin: '0px 0px -70px 0px' });
+    document.querySelectorAll('.section').forEach(section => sectionObserver.observe(section));
   }
 </script>
 </body>
