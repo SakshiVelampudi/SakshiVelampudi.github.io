@@ -772,10 +772,18 @@ html { scroll-padding-top: var(--sticky-header-height); }
 .expertise[data-ready] .expertise-panel { min-height: 355px; padding-block: 8px; }
 .expertise-panel h3 { margin: 0 0 20px; font-size: clamp(1.25rem, 2.6vw, 1.7rem); color: #f0e8e8; }
 .expertise-panel h4 { margin: 18px 0 6px; color: var(--accent); }
-.expertise-skills { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; color: var(--muted); }
-.expertise-skills li { display: inline-flex; align-items: baseline; overflow-wrap: anywhere; }
-.expertise-skills li::before { content: "·"; margin-inline: 0.45em; color: var(--accent); }
-.expertise-skills li:first-child::before { content: none; }
+.expertise-skills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 24px;
+    margin: 0;
+    padding-inline-start: 1.25em;
+    list-style: disc outside;
+    color: var(--muted);
+}
+.expertise-skills li { display: list-item; overflow-wrap: anywhere; padding-inline-start: 0.15em; }
+.expertise-skills li::marker { color: var(--accent); font-size: 0.8em; }
+.expertise-note { color: var(--muted); max-width: 68ch; }
 .expertise:not([data-ready]) .expertise-panel + .expertise-panel { margin-top: 22px; }
 @media (max-width: 660px) {
     .expertise[data-ready] { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -786,4 +794,34 @@ html { scroll-padding-top: var(--sticky-header-height); }
     }
     .expertise-tab { flex: 0 0 auto; }
     .expertise[data-ready] .expertise-panel { min-height: 280px; }
+}
+
+@media (min-width: 661px) {
+    .hero-intro,
+    .focus-grid p,
+    #summary .about p,
+    .role-card > p,
+    .role-highlights > li,
+    .research-card > p:not(.eyebrow):not(.research-cve),
+    .ctf-result > p:not(.ctf-medal),
+    .competition-grid article:last-child > p,
+    .project-card > p:not(.eyebrow),
+    .project-card > ul > li,
+    .expertise-note,
+    #certifications .section-content > p,
+    #education .content-details li,
+    #contact .section-content > p:not(.profile-links) {
+        text-align: justify;
+        text-align-last: start;
+    }
+}
+@media (max-width: 660px) {
+    .expertise-skills { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero-scroll svg { animation: scroll-cue 2.8s ease-in-out infinite; }
+    @keyframes scroll-cue {
+        0%, 65%, 100% { transform: translateY(0); }
+        35% { transform: translateY(3px); }
+    }
 }
