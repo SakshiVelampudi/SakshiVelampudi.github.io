@@ -20,7 +20,7 @@ body, html {
 .sakshi-content { min-width: 0; color: #efefef; }
 .sakshi-content h1 {
     margin: 0;
-    font-size: clamp(2.1rem, 5.5vw, 4.6rem);
+    font-size: clamp(2.1rem, 4.2vw, 4rem);
     letter-spacing: -0.045em;
     line-height: 1.05;
     text-wrap: balance;
@@ -100,6 +100,8 @@ body, html {
     width: 135%;
     max-width: none;
     height: auto;
+    max-height: 345px;
+    object-fit: contain;
 }
 .cyber-core canvas { visibility: hidden; }
 .cyber-core[data-ready] canvas { visibility: visible; }
@@ -743,6 +745,7 @@ a { overflow-wrap: anywhere; }
     .sakshi-content > :not(.hero-actions):not(.hero-social) { grid-column: 1 / -1; }
     .hero-social { margin-top: 10px; }
     .cyber-core { max-width: 620px; }
+    .cyber-core canvas, .core-fallback { max-height: 310px; }
     .focus-grid li { padding: 14px 16px; }
     .focus-icon { margin-bottom: 6px; }
 }
