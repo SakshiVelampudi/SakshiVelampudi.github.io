@@ -69,6 +69,13 @@ body, html {
     max-width: 800px;
     color: #f2e8ea;
 }
+.about {
+    max-width: 58ch;
+    margin: 24px auto 0;
+    text-align: left;
+    line-height: 1.6;
+    scroll-margin-top: 60px;
+}
 .profile-pic {
     width: 130px;
     height: 130px;
@@ -101,7 +108,7 @@ body, html {
     max-width: 900px;
     margin: auto;
 }
-.section:nth-of-type(odd) {
+.section:nth-of-type(even) {
     background-color: #151515;
 }
 .section h2 {
@@ -126,7 +133,7 @@ body, html {
 }
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 30px;
     margin-top: 20px;
 }
@@ -148,7 +155,7 @@ body, html {
 }
 .cert-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 30px;
     margin-top: 20px;
 }
@@ -170,6 +177,7 @@ body, html {
     margin: 10px 0 5px;
 }
 .cert-card p {
+    overflow-wrap: anywhere;
     margin: 4px 0;
     font-size: 0.9rem;
     color: #fff;
@@ -182,6 +190,8 @@ body, html {
     text-align: center;
 }
 .ctf-entry {
+    min-width: 0;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -204,7 +214,10 @@ body, html {
     margin-top: 20px;
     background: #1e1e1e;
     padding: 20px;
+    box-sizing: border-box;
+    width: 100%;
     max-width: 400px;
+    overflow-wrap: anywhere;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     border-radius: 8px;
     font-size: 0.95rem;
@@ -232,8 +245,8 @@ body, html {
     align-items: flex-start;
 }
 .contact-left {
-    flex: 1;
-    min-width: 250px;
+    flex: 1 1 250px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 25px;
@@ -246,13 +259,16 @@ body, html {
     font-size: 1.1rem;
     color: #fff;
 }
+.contact-detail span {
+    overflow-wrap: anywhere;
+}
 .contact-detail i {
     font-size: 1.5rem;
     color: #ff727d;
 }
 .contact-right {
-    flex: 1;
-    min-width: 300px;
+    flex: 1 1 300px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -288,6 +304,17 @@ body, html {
 }
 .contact-right button:hover {
     background-color: #761628;
+}
+
+@media (max-width: 540px) {
+    .section {
+        padding: 40px 20px;
+    }
+
+    .education-entry {
+        flex-direction: column;
+        gap: 12px;
+    }
 }
 
 ul.justified li {
