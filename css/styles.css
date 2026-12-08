@@ -510,6 +510,7 @@ ul.justified li {
 
 
 @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
     .section-enter > .section-content {
         animation: section-in 560ms cubic-bezier(0.2, 0.7, 0.25, 1);
     }
@@ -602,6 +603,7 @@ a { overflow-wrap: anywhere; }
 .site-footer { background: #111; border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; color: var(--muted); }
 .site-footer p { margin: 4px 0; }
 @media (max-width: 1000px) {
+    :root { --sticky-header-height: 60px; }
     .site-header { min-height: 60px; }
     .site-menu summary { display: list-item; cursor: pointer; padding: 10px; min-height: 44px; }
     .sidebar { position: absolute; top: 100%; right: 0; background: #2b1010; width: min(290px, 100%); max-height: calc(100dvh - 60px); overflow-y: auto; }
@@ -716,10 +718,16 @@ a { overflow-wrap: anywhere; }
 :root {
     --page-gutter: max(clamp(18px, 4vw, 48px), calc((100% - 1240px) / 2));
     --page-top: clamp(28px, 5vh, 52px);
+    --sticky-header-height: 66px;
 }
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+html { scroll-padding-top: var(--sticky-header-height); }
 #portfolio-main { flex: 1 0 auto; min-width: 0; }
-#portfolio-main > section[hidden], .expertise-panel[hidden] { display: none; }
+#portfolio-main > section {
+    min-block-size: calc(100vh - var(--sticky-header-height));
+    min-block-size: calc(100svh - var(--sticky-header-height));
+}
+.expertise-panel[hidden] { display: none; }
 #summary .about p { max-width: 70ch; }
 #contact .section-content > p { max-width: 70ch; }
 .site-footer { padding-inline: var(--page-gutter); }
@@ -772,12 +780,9 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 @media (max-width: 660px) {
     .expertise[data-ready] { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .expertise[data-ready] .expertise-tabs {
-        max-height: 260px;
-        overflow-y: auto;
         border-inline-end: 0;
         border-bottom: 1px solid #4b2c2c;
         padding: 4px 4px 10px;
-        scrollbar-color: #743434 #211717;
     }
     .expertise-tab { flex: 0 0 auto; }
     .expertise[data-ready] .expertise-panel { min-height: 280px; }
